@@ -237,7 +237,7 @@ def verify_assets(client, project, resources):
             require(re.findall(r'^Sitemap:\s*(\S+)\s*$', text, re.M | re.I) == [DOMAIN + '/sitemap.xml'], 'HTTP robots has wrong sitemap')
             require(re.search(r'^Allow:\s*/\s*$', text, re.M | re.I), 'HTTP robots does not allow public content')
     # Asset query strings must not turn a real asset into a route/HTML fallback.
-    sample = '/images/threadfinds-cover.webp'
+    sample = '/images/sugargoo-category-cover.webp'
     status, headers, body = client.get(sample + '?ordinary=1')
     require(status == 200 and body == local_file(sample).read_bytes(), 'Image query changed asset bytes/status')
     assert_mime(headers, 'image/webp', sample + ' query')

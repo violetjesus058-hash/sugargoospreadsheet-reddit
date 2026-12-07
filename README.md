@@ -19,7 +19,7 @@ For Cloudflare Pages, the repository is the project root. Build with `pnpm insta
 
 ## Pages
 
-The seven source routes are `/`, `/posts/reading-a-spreadsheet`, `/posts/when-fit-reviews-disagree`, `/posts/shipping-screenshots-need-context`, `/community-guide`, `/about` and `/privacy-policy`. Home has a pinned original editorial introduction, original concept illustration, catalog categories, three reading-note summaries and matching visible FAQ/schema. Inner pages provide independently written context and linked factual background. README, internal planning/research and scripts are not content routes.
+The seven source routes are `/`, `/posts/reading-a-spreadsheet`, `/posts/when-fit-reviews-disagree`, `/posts/shipping-screenshots-need-context`, `/community-guide`, `/about` and `/privacy-policy`. Home has a pinned original editorial introduction, an original orange/black category-discovery cover linking to the real catalog, catalog categories, three reading-note summaries and matching visible FAQ/schema. The cover's unbranded products and category panel are illustrative, not live inventory or warehouse QC. Inner pages provide independently written context and linked factual background. README, internal planning/research and scripts are not content routes.
 
 ## Actual interactions
 

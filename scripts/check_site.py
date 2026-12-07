@@ -767,12 +767,17 @@ def catalog_checks(project):
 
 def artwork_checks(project):
     images = sorted((DIST / 'images').glob('*.webp'))
-    require(len(images) == 1 and images[0].name == 'threadfinds-cover.webp', 'Expected exactly one completed conceptual WebP cover')
+    require(len(images) == 1 and images[0].name == 'sugargoo-category-cover.webp', 'Expected exactly one completed original category WebP cover')
     cover = images[0]
     validate_bytes(cover)
     require(webp_dimensions(cover.read_bytes(), cover.name) == (1600, 900), 'Concept cover must actually be 1600 x 900 pixels')
-    home_images = [n for n in project.docs['/'].all('img') if n.attrs.get('src') == '/images/threadfinds-cover.webp']
+    home_images = [n for n in project.docs['/'].all('img') if n.attrs.get('src') == '/images/sugargoo-category-cover.webp']
     require(len(home_images) == 1 and home_images[0].attrs.get('width') == '1600' and home_images[0].attrs.get('height') == '900', 'Homepage must use the completed cover exactly once with intrinsic dimensions')
+    link = one_class(project.docs['/'], 'cover-catalog')
+    require(link.tag == 'a' and home_images[0] in list(link.walk('img')), 'Cover must link to the real catalog')
+    require(link.attrs.get('aria-label') == 'Open the Sugargoo product catalog (external site)', 'Cover link needs its explicit external catalog accessible name')
+    query = dict(parse_qsl(urlsplit(link.attrs.get('href') or '').query))
+    require(query.get('utm_campaign') == 'hero' and not ({'category', 'brand'} & set(query)), 'Cover must open the attributed unfiltered catalog')
     require('concept' in normalized(one_class(project.docs['/'], 'pinned-artwork').text()).casefold(), 'Artwork must be identified as a concept, not listing/QC evidence')
     for name in ('threadfinds-mark.svg', 'threadfinds-mark.png'):
         validate_bytes(local_file('/images/' + name))

@@ -1,10 +1,12 @@
 # Asset sources
 
-## Pinned editorial illustration
+## Pinned category-discovery cover
 
-`public/images/threadfinds-cover.webp` is an original AI-generated concept illustration created for this site on 2026-12-07. The completed original is `/home/ubuntu/new-repos-dec2026/assets/sugargoospreadsheet-reddit/threadfinds-cover.png`, 2560×1440. It depicts unbranded clothing, shoes, a measuring tape and abstract speech cards, not an actual listing, QC photograph, community submission or stock inventory.
+`public/images/sugargoo-category-cover.webp` is an original AI-generated promotional concept created for this site on 2026-12-07 at the user's request. The completed original is `/home/ubuntu/new-repos-dec2026/assets/sugargoospreadsheet-reddit/sugargoo-category-cover.png`, 2560×1440. The user's supplied multi-thumbnail screenshot was a style reference for high-contrast orange/black typography and merchandise/category composition, not source imagery to republish. No original reference photograph, specific ad layout, official logo or commercial claims are copied.
 
-The self-hosted WebP is an aspect-preserving 1600×900 encoding (Pillow, quality88). It is used once, in the homepage pinned reading post, with a visible concept-image disclosure and descriptive alt. No Reddit promotional image, screenshot or third-party product photography is republished.
+The cover depicts generic unbranded footwear, clothing, a bag and an illustrative category panel. They are not real catalog listings, stock inventory, warehouse QC, a product endorsement or a promised selection. It does not claim product counts, prices, promotions, daily updates or verified quality. The site remains independent of Sugargoo and Reddit.
+
+The self-hosted WebP is an aspect-preserving, uncropped 1600×900 encoding (Pillow, quality90). It replaces the earlier abstract reading-desk illustration and uses a new URL to avoid a stale cached cover. It appears once in the homepage pinned post, with descriptive alt and a visible concept-image disclosure. The image is a real attributed external link to the supplied Sugargoo catalog, not a fake embedded search interface. Its CTA describes browsing, not purchasing or registration.
 
 ## Identity
 
@@ -16,4 +18,4 @@ The site uses the visitor's native Arial/Helvetica/sans-serif stack. No font fil
 
 ## Reference
 
-The user-supplied Reddit screenshot and linked post inform only the three-column navigation/search/post/community layout. The site's text, identity and illustration are original. Source claims and their limitations are documented in internal research notes and linked from the relevant reading notes.
+The user-supplied Reddit screenshot and linked post inform only the three-column navigation/search/post/community layout. The later promotional-thumbnail screenshot informs only the cover's visual direction. The site's text, identity and artwork are original. Source claims and their limitations are documented in internal research notes and linked from the relevant reading notes.

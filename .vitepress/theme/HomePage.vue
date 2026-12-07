@@ -46,15 +46,22 @@ defineEmits(["clear-search"]);
         important part is knowing what to check next.
       </p>
       <figure class="pinned-artwork">
-        <img
-          src="/images/threadfinds-cover.webp"
-          width="1600"
-          height="900"
-          alt="Original conceptual illustration of clothing, sneakers, a measuring tape and overlapping conversation cards"
-          fetchpriority="high"
-        />
+        <CatalogLink
+          class="cover-catalog"
+          campaign="hero"
+          aria-label="Open the Sugargoo product catalog (external site)"
+        >
+          <img
+            src="/images/sugargoo-category-cover.webp"
+            width="1600"
+            height="900"
+            alt="Illustrative Sugargoo Spreadsheet cover with a sneaker, hoodie, bag and clothing category cards"
+            fetchpriority="high"
+          />
+        </CatalogLink>
         <figcaption>
-          Concept illustration. Not a product listing or warehouse QC.
+          Concept preview, not actual listings or warehouse QC. Click the image
+          to browse categories ↗
         </figcaption>
       </figure>
       <div class="pinned-body">
