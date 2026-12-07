@@ -32,15 +32,14 @@ function submitSearch(event) {
 <template>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Threadfinds home"
+    <a class="brand" href="/" aria-label="Sugargoo Spreadsheet Reddit home"
       ><img
         src="/images/threadfinds-mark.svg"
         width="38"
         height="38"
-        alt="Sugargoo Spreadsheet Reddit independent Threadfinds mark"
-      /><span
-        >thread<span class="brand-accent">finds</span
-        ><small>INDEPENDENT SUGARGOO READING DESK</small></span
+        alt="Sugargoo Spreadsheet Reddit independent site mark"
+      /><span class="brand-wordmark"
+        >Sugargoo<span class="brand-accent"> Spreadsheet Reddit</span></span
       ></a
     >
     <form

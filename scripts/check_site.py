@@ -289,6 +289,11 @@ def check_ids(doc):
 
 
 def content_checks(doc, route, source):
+    brand = one_class(doc, 'brand')
+    require(brand.tag == 'a' and brand.attrs.get('href') == '/', f'{route}: header wordmark must link to the site home')
+    require(normalized(brand.text()) == SITE_NAME and brand.attrs.get('aria-label') == SITE_NAME + ' home', f'{route}: header wordmark must display the repository-related site name')
+    marks = list(brand.walk('img'))
+    require(len(marks) == 1 and marks[0].attrs.get('alt') == SITE_NAME + ' independent site mark', f'{route}: header mark needs an accurate accessible name')
     headings = [n for n in doc.all('h1') if ordinary(n)]
     require(len(headings) == 1 and normalized(headings[0].text()), f'{route}: exactly one meaningful initial-HTML H1 is required')
     mains = [n for n in doc.all('main') if ordinary(n)]
