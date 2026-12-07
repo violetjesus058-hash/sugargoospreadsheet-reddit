@@ -1,0 +1,20 @@
+{
+  "routes": [
+    { "path": "/", "title": "Sugargoo Spreadsheet Reddit" },
+    {
+      "path": "/posts/reading-a-spreadsheet",
+      "title": "Reading a spreadsheet"
+    },
+    {
+      "path": "/posts/when-fit-reviews-disagree",
+      "title": "When fit reviews disagree"
+    },
+    {
+      "path": "/posts/shipping-screenshots-need-context",
+      "title": "Shipping screenshots need context"
+    },
+    { "path": "/community-guide", "title": "Community guide" },
+    { "path": "/about", "title": "About Threadfinds" },
+    { "path": "/privacy-policy", "title": "Privacy Policy" }
+  ]
+}
