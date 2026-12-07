@@ -36,7 +36,7 @@ ROUTES = frozenset({
 CAMPAIGNS = frozenset({
     'nav', 'nav_category', 'hero', 'category', 'sidebar', 'sidebar_category',
     'post_sheet', 'post_fit', 'post_shipping', 'guide', 'footer_cta',
-    'footer_category', 'footer_brand',
+    'footer_category', 'footer_brand', 'comments_category',
 })
 INTERNAL_DOCS = {'README', 'plan', 'TODO', 'research-notes', 'ASSET-SOURCES'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
@@ -172,7 +172,8 @@ def forbidden_path(path):
 def frontmatter(path):
     text = path.read_text(encoding='utf-8')
     match = re.match(r'\A---\s*\n(.*?)\n---(?:\s*\n|$)', text, re.S)
-    require(match is not None, f'{path.relative_to(ROOT)}: missing frontmatter')
+    if match is None:
+        raise AssertionError(f'{path.relative_to(ROOT)}: missing frontmatter')
     values = {}
     for line in match.group(1).splitlines():
         if not line.strip() or line.lstrip().startswith('#'):
@@ -194,7 +195,8 @@ def frontmatter(path):
 def source_checks():
     config = (ROOT / '.vitepress/config.mjs').read_text(encoding='utf-8')
     match = re.search(r'srcExclude\s*:\s*\[([^\]]*)\]', config, re.S)
-    require(match is not None, 'config: srcExclude must explicitly exclude internal documents')
+    if match is None:
+        raise AssertionError('config: srcExclude must explicitly exclude internal documents')
     excludes = re.findall(r"['\"]([^'\"]+)['\"]", match.group(1))
     for stem in INTERNAL_DOCS:
         require(any(fnmatch.fnmatchcase(stem + '.md', p) for p in excludes), f'config: {stem}.md is not excluded')
@@ -237,9 +239,10 @@ def load_theme_data():
     program = """
 import * as desk from './.vitepress/theme/desk-data.js';
 import * as catalog from './.vitepress/theme/catalog-data.js';
+import {categoryComments} from './.vitepress/theme/category-comments.js';
 console.log(JSON.stringify({domain:desk.domain,siteName:desk.siteName,faq:desk.faq,posts:desk.posts,
   categories:catalog.categories,brands:catalog.brands,brandName:catalog.siteName,
-  discord:catalog.discord,productRel:catalog.productRel}));
+  discord:catalog.discord,productRel:catalog.productRel,categoryComments}));
 """
     result = subprocess.run(['node', '--input-type=module', '-e', program], cwd=ROOT,
                             capture_output=True, text=True, timeout=20, check=True)
@@ -614,7 +617,8 @@ def links_and_resources(project):
         if value.startswith(('data:', '#')):
             return
         parts = local_url(value, base)
-        require(parts is not None, f'{base}: remote/insecure resource load {value!r}; fonts/images must be self-hosted')
+        if parts is None:
+            raise AssertionError(f'{base}: remote/insecure resource load {value!r}; fonts/images must be self-hosted')
         path = unquote(parts.path)
         require(Path(path).suffix.lower() in ASSET_SUFFIXES, f'{base}: unsupported asset URL {value!r}')
         local_file(path)
@@ -795,9 +799,29 @@ def source_guards():
     require('manual-copy' in sources.get('ShareLink.vue', '') and 'aria-live' in sources.get('ShareLink.vue', ''), 'Source guard: missing copy status/manual failure fallback')
 
 
+def category_comment_checks(project):
+    home = project.docs['/']
+    root = one_class(home, 'category-comments')
+    notes = [node for node in root.walk('article') if node.has_class('category-note')]
+    source = project.data['categoryComments']
+    require(len(source) == len(notes) == 10, 'Expected ten real editorial category notes')
+    require([note['category'] for note in source] == [item['value'] for item in project.data['categories']], 'Editorial category coverage differs from catalog')
+    for node, data in zip(notes, source):
+        require(normalized(data['title']) in normalized(node.text()) and normalized(data['description']) in normalized(node.text()), 'Missing initial-HTML category explanation')
+        anchors = [a for a in node.walk('a') if a.has_class('category-browse')]
+        require(len(anchors) == 1, 'Each editorial category note needs one browse link')
+        query = dict(parse_qsl(urlsplit(anchors[0].attrs['href']).query))
+        require(query.get('category') == data['category'] and query.get('utm_campaign') == 'comments_category', 'Comment category link does not match its explanation')
+    require('Editorial category notes — not user reviews' in root.text() and 'Your reaction only' in root.text(), 'Missing editorial/visit-only disclosures')
+    require(normalized(one_class(home, 'reaction-count').text()) == '0', 'New visits must not show a fabricated public score')
+    require(any(a.attrs.get('aria-expanded') == 'true' and normalized(a.text()) == '10 category notes' for a in root.walk('button')), 'Category notes must default expanded with the real data count')
+    require(not list(root.walk('form')) and not list(root.walk('textarea')), 'Editorial comment guide must not pretend to accept visitor submissions')
+
+
 def main():
     project = Project()
     source_guards()
+    category_comment_checks(project)
     for route, doc in project.docs.items():
         content_checks(doc, route, project.sources[route])
     metadata_checks(project)

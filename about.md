@@ -11,6 +11,8 @@ Threadfinds is an English-language reading desk for people exploring Sugargoo-re
 
 We are independent of Reddit and Sugargoo. This site is not a subreddit, an official service, a seller or a shipping agent. The community-style layout organizes editorial reading; it does not represent real on-site discussions, member activity or product endorsements.
 
+The comment-style category guides are written by Threadfinds editorial. Their links explain where to browse and what to check; they are not buyer reviews. Any up/down reaction shows only your own reversible choice on the current page, not a shared community score. Conversations take place on the linked Discord rather than through a comment form here.
+
 We do not take orders, handle payments, inspect goods, arrange delivery or decide refund claims. Product availability, descriptions, prices and transaction terms belong to the relevant external providers. Our catalog links identify candidates to investigate, not verified inventory.
 
 ## How this site is funded

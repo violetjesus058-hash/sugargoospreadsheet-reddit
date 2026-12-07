@@ -14,6 +14,7 @@ import {
   productRel,
 } from "../.vitepress/theme/catalog-data.js";
 import { posts, faq, domain } from "../.vitepress/theme/desk-data.js";
+import { categoryComments } from "../.vitepress/theme/category-comments.js";
 let groups = 0;
 const report = (message) => {
   groups++;
@@ -233,7 +234,7 @@ try {
 
   await writeFile(
     pairFile,
-    '<script setup>import PostFeed from "./PostFeed.vue";import ShareLink from "./ShareLink.vue";</script><template><div><PostFeed/><PostFeed/><ShareLink url="https://example.com/a" :copier="async()=>true"/><ShareLink url="https://example.com/b" :copier="async()=>false"/></div></template>\n',
+    '<script setup>import PostFeed from "./PostFeed.vue";import ShareLink from "./ShareLink.vue";import CategoryComments from "./CategoryComments.vue";</script><template><div><PostFeed/><PostFeed/><ShareLink url="https://example.com/a" :copier="async()=>true"/><ShareLink url="https://example.com/b" :copier="async()=>false"/><CategoryComments/><CategoryComments/></div></template>\n',
   );
   const pair = await view("InteractionPair");
   const ids = find(pair.root, (n) => n.props.id).map((n) => n.props.id);
@@ -265,6 +266,120 @@ try {
   assert(text(shares[1]).includes("Copy unavailable"));
   report(
     "same-app component IDs are unique; search/topic/copy states stay isolated",
+  );
+
+  const reactionButton = (v, direction) =>
+    buttons(
+      v,
+      (n) =>
+        n.props["aria-label"] === `React ${direction}, for this visit only`,
+    )[0];
+  const notesButton = (v) =>
+    buttons(v, (n) => text(n).trim() === "10 category notes")[0];
+  const reactionValue = (v) => text(byClass(v, "reaction-count")[0]).trim();
+  const comments = await view("CategoryComments");
+  assert.equal(categoryComments.length, 10);
+  assert.deepEqual(
+    categoryComments.map((n) => n.category),
+    categories.map((n) => n.value),
+  );
+  assert.equal(byClass(comments, "category-note").length, 10);
+  assert.equal(reactionValue(comments), "0");
+  assert(
+    text(comments.root).includes("Editorial category notes — not user reviews"),
+  );
+  assert(text(comments.root).includes("Your reaction only · this visit"));
+  for (const [direction, value] of [
+    ["up", "+1"],
+    ["up", "0"],
+    ["down", "-1"],
+    ["up", "+1"],
+    ["down", "-1"],
+    ["down", "0"],
+  ]) {
+    await click(reactionButton(comments, direction));
+    assert.equal(reactionValue(comments), value);
+    assert.equal(
+      reactionButton(comments, "up").props["aria-pressed"],
+      value === "+1",
+    );
+    assert.equal(
+      reactionButton(comments, "down").props["aria-pressed"],
+      value === "-1",
+    );
+  }
+  for (const initialFeedback of [-1, 0, 1, 9, null]) {
+    const initial = await view("CategoryComments", { initialFeedback });
+    assert.equal(
+      reactionValue(initial),
+      initialFeedback === 1 ? "+1" : initialFeedback === -1 ? "-1" : "0",
+    );
+  }
+  report(
+    "editorial category notes are real; visit-only feedback supports default, invalid, switch and undo states",
+  );
+
+  const section = byClass(comments, "category-notes")[0];
+  assert.equal(notesButton(comments).props["aria-expanded"], true);
+  assert.equal(notesButton(comments).props["aria-controls"], section.props.id);
+  assert.notEqual(section.style.display, "none");
+  await click(notesButton(comments));
+  assert.equal(notesButton(comments).props["aria-expanded"], false);
+  assert.equal(section.style.display, "none");
+  assert.equal(byClass(comments, "category-note").length, 10);
+  await click(notesButton(comments));
+  assert.notEqual(section.style.display, "none");
+  const collapsed = await view("CategoryComments", { initialExpanded: false });
+  assert.equal(byClass(collapsed, "category-notes")[0].style.display, "none");
+  const categoryLinks = byClass(comments, "category-browse");
+  assert.equal(categoryLinks.length, 10);
+  for (const [i, a] of categoryLinks.entries()) {
+    const url = new URL(a.props.href);
+    assert.equal(url.searchParams.get("category"), categories[i].value);
+    assert.equal(url.searchParams.get("utm_campaign"), "comments_category");
+    assert.equal(a.props.target, "_blank");
+    assert.equal(a.props.rel, productRel);
+    assert(text(comments.root).includes(categoryComments[i].description));
+  }
+  assert.equal(
+    find(comments.root, (n) => n.type === "form" || n.type === "textarea")
+      .length,
+    0,
+  );
+  const invite = byClass(comments, "conversation-link")[0];
+  assert.equal(invite.props.href, "https://discord.gg/jtc399kUQV");
+  assert.equal(invite.props.target, "_blank");
+  const pairs = byClass(pair, "category-comments");
+  await click(
+    find(
+      pairs[0],
+      (n) =>
+        n.type === "button" &&
+        n.props["aria-label"] === "React up, for this visit only",
+    )[0],
+  );
+  assert.equal(
+    text(
+      find(
+        pairs[1],
+        (n) => String(n.props.class || "") === "reaction-count",
+      )[0],
+    ).trim(),
+    "0",
+  );
+  await click(
+    find(
+      pairs[0],
+      (n) => n.type === "button" && text(n).trim() === "10 category notes",
+    )[0],
+  );
+  assert.equal(
+    find(pairs[1], (n) => String(n.props.class || "") === "category-notes")[0]
+      .style.display,
+    undefined,
+  );
+  report(
+    "category comments toggle truthful ARIA without removing text; exact links, Discord entry and isolated component states",
   );
 
   const link = await view("CatalogLink", {

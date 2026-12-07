@@ -54,7 +54,7 @@ export const faq = [
   {
     question: "Can I post, vote or comment here?",
     answer:
-      "No accounts, voting or comments are hosted here. The reading notes are original editorial content, not simulated user posts. Join the linked Discord for product-finding and discussion, subject to that community’s rules.",
+      "The category comments are written by our editorial desk, not visitors. The up/down control reflects only your own choice during this visit, not a public vote total. There are no visitor accounts or comment submissions here; join the linked Discord for discussion.",
   },
   {
     question: "Where do the product links go?",

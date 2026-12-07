@@ -7,11 +7,13 @@ topic: Community
 
 Last updated: December 7, 2026.
 
-Threadfinds is a static reading site. It has no visitor accounts, comment system, submission forms, checkout or site-controlled personal-data storage. Do not send account credentials, payment information or private order records through public discussion links.
+Threadfinds is a static reading site. It has no visitor accounts, user-comment submission system, submission forms, checkout or site-controlled personal-data storage. The category comments are editor-authored navigation notes, not visitor submissions. Do not send account credentials, payment information or private order records through public discussion links.
 
 ## Reading and local controls
 
 Search and topic filters operate on the article list in your browser. Their state is limited to the current page session; we do not use these controls to create a visitor profile or save your search history to a site-operated database.
+
+The up/down reaction and category-note expansion controls also stay in current-page memory. Reactions begin at zero, describe only your own choice and reset when the page is reloaded. They are not sent to a server or stored in browser storage. Joining the conversation opens Discord instead of submitting a comment here.
 
 The copy-link control accesses the clipboard only when you click it, to write the page URL. It does not need to read your existing clipboard contents. Your browser may refuse the request, in which case you can copy the displayed link manually.
 

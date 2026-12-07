@@ -1,6 +1,6 @@
 # Sugargoo Spreadsheet Reddit — Threadfinds
 
-An independent English community-style reading desk and product-discovery navigation site. It is not Reddit, a subreddit, Sugargoo or a seller. The interface uses a top search bar, direct left navigation, authored central reading notes and right-hand community/catalog information. It does not simulate users, votes, comments or membership.
+An independent English community-style reading desk and product-discovery navigation site. It is not Reddit, a subreddit, Sugargoo or a seller. The interface uses a top search bar, direct left navigation, authored central reading notes and right-hand community/catalog information. Comment-style category guides are explicitly authored by the editorial desk, not simulated visitors. There are no invented public votes or membership statistics.
 
 ## Local development
 
@@ -23,7 +23,9 @@ The seven source routes are `/`, `/posts/reading-a-spreadsheet`, `/posts/when-fi
 
 ## Actual interactions
 
-Search matches only the three local reading-note titles, summaries and tags; it is not a live product or Reddit search. Topic filters combine with the query, announce results and allow reset/empty-state recovery. On article pages the search form returns to the homepage with the query. Copy-link uses the browser clipboard only after a click, reports success only when the write succeeds, and provides the actual URL for manual copying on failure. Source/context and community-rule disclosures use native details. No login, posts, comments, voting, tracking database or form backend is provided.
+Search matches only the three local reading-note titles, summaries and tags; it is not a live product or Reddit search. Topic filters combine with the query, announce results and allow reset/empty-state recovery. On article pages the search form returns to the homepage with the query. Copy-link uses the browser clipboard only after a click, reports success only when the write succeeds, and provides the actual URL for manual copying on failure. Source/context and community-rule disclosures use native details.
+
+The pinned post has ten editor-authored category comments, each explaining the corresponding catalog link and one detail worth checking. A button toggles this real list, which is expanded in initial HTML. Its count is the number of editorial notes, not user comments. Up/down feedback starts at zero and represents only the visitor's reversible current-page choice; it is not stored, uploaded or presented as a public total. The input-shaped conversation entry is a clearly labeled Discord link, not a submission form. No visitor accounts, posting, user-comment backend or shared voting database is provided.
 
 ## Product links and disclosures
 

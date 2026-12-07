@@ -7,6 +7,7 @@ const campaigns = new Set([
   "nav_category",
   "hero",
   "category",
+  "comments_category",
   "sidebar",
   "sidebar_category",
   "post_sheet",

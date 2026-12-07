@@ -1,9 +1,9 @@
 <script setup>
 import CatalogLink from "./CatalogLink.vue";
 import PostFeed from "./PostFeed.vue";
-import ShareLink from "./ShareLink.vue";
-import { categories, discord } from "./catalog-data.js";
-import { faq, domain } from "./desk-data.js";
+import CategoryComments from "./CategoryComments.vue";
+import { categories } from "./catalog-data.js";
+import { faq } from "./desk-data.js";
 defineProps({ query: { type: String, default: "" } });
 defineEmits(["clear-search"]);
 </script>
@@ -95,17 +95,7 @@ defineEmits(["clear-search"]);
           </p>
         </div>
       </div>
-      <div class="post-actions">
-        <a class="utility-button" href="#topics"
-          ><span aria-hidden="true">☷</span> Explore the notes</a
-        ><ShareLink :url="domain + '/'" /><a
-          class="utility-button"
-          :href="discord"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Discuss on Discord <span aria-hidden="true">↗</span></a
-        >
-      </div>
+      <CategoryComments />
     </article>
     <PostFeed
       anchor-id="topics"
