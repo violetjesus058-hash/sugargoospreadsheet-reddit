@@ -365,6 +365,15 @@ def metadata_checks(project):
         require(len(meta_value(doc, 'og:image:alt', True).split()) >= 4, f'{route}: missing descriptive social image alt')
         require(doc.one('html').attrs.get('lang', '').lower().startswith('en'), f'{route}: missing English language')
         require(doc.one('meta', name='viewport').attrs.get('content'), f'{route}: missing viewport')
+        verification = [node for node in doc.all('meta') if node.attrs.get('name') == 'google-site-verification']
+        if route == '/':
+            require(len(verification) == 1, 'Homepage must have exactly one Google verification meta')
+            require(verification[0].attrs.get('content') == 'uk8chnzT8gWnFdG99MCQiI4rMCBz97byPyt5gB0Hy0A', 'Wrong Google verification value')
+            require(verification[0].parent.tag == 'head', 'Google verification must be inside head')
+            html = project.html[route]
+            require(html.index('name="google-site-verification"') < html.index('</head>') < html.index('<body'), 'Google verification must precede the first body')
+        else:
+            require(not verification, f'{route}: homepage-only Google verification leaked to an inner page')
         for node in doc.all('meta'):
             if (node.attrs.get('name') or '').lower() in {'robots', 'googlebot'}:
                 require('noindex' not in (node.attrs.get('content') or '').lower(), f'{route}: indexable content is noindex')
@@ -374,6 +383,7 @@ def metadata_checks(project):
     for key, items in values.items():
         require(len(set(items)) == len(ROUTES), f'All seven content routes must have unique {key}')
     require(normalized(project.docs['/'].one('title').text()) == SITE_NAME + ' — Community Finds 2027', 'Wrong homepage title/edition')
+    require(not any(node.attrs.get('name') == 'google-site-verification' for node in project.not_found.all('meta')), '404 must not contain homepage Google verification')
 
 
 def schema_objects(doc):
